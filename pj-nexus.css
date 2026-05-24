@@ -1,0 +1,328 @@
+:root {
+    /* css fixed value */
+    --primary: black;
+    --secondary: white;
+    --accent: rgb(229, 229, 229);
+    --text: rgba(218, 238, 38, 0.964);
+    --font-name: "Playfair Display", serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 32px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background-color: rgba(118, 118, 118, 0.712);
+    backdrop-filter: blur(3px);
+    animation: SlideDown 0.6s ease-in-out;
+
+}
+
+/* animation */
+
+@keyframes SlideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0%);
+        opacity: 100;
+    }
+
+}
+
+.logo {
+    font-family: var(--font-name);
+    font-size: 30px;
+    font-weight: 90;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-link a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 200;
+    font-size: 25px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-link a:hover {
+    color: var(--accent);
+}
+
+.nav-link a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-link a:hover::after {
+    width: 100%;
+}
+
+
+/* slider */
+
+
+.slider-container {
+    position: relative;
+    height: 100vh;
+    margin-top: 0;
+    overflow: hidden;
+}
+
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.3s ease-in-out;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide-content {
+    width: 90%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.slide-text h1 {
+    font-family: var(--font-name);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.slide-text p {
+    font-family: var(--font-name);
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color:rgb(48, 129, 179);
+    animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+
+
+.slide-image {
+    position: relative;
+    height: 400px;
+    width: 600px;
+    animation: fadeInRight 1s ease-out 0.5s both;
+}
+
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0px);
+    }
+}
+
+/* 1st slide */
+.image-frame {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(56, 219, 50, 1) 0%, rgba(87, 137, 199, 1) 50%, rgba(237, 206, 83, 1) 100%);
+    position: relative;
+}
+
+/* 2nd slide */
+.slide:nth-of-type(2) .image-frame {
+
+    background: linear-gradient(90deg, rgba(50, 219, 211, 1) 0%, rgba(199, 87, 188, 1) 50%, rgba(237, 83, 109, 1) 100%);
+}
+
+/* 3rd slide */
+.slide:nth-of-type(3) .image-frame {
+
+    background: linear-gradient(90deg, rgba(50, 64, 219, 1) 0%, rgba(87, 199, 199, 1) 50%, rgba(237, 83, 232, 1) 100%);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background-color:rgb(131, 223, 139) ; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-name);
+    color: rgb(232, 131, 131);
+    font-weight: 900;
+    font-size: 100px;
+
+}
+
+
+.slider-controls {
+    position: absolute;
+    bottom: 10%;
+    right: 10%;
+    display: flex;
+    gap: 20px;
+
+}
+
+.control-btn {
+    height: 40px;
+    width: 40px;
+    background-color: var(--secondary);
+    border: 2px solid --primary;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    transition: all;
+
+    font-size: 20px;
+    color: var(--primary);
+    transition: all0.3s ease;
+
+}
+
+.control-btn:hover {
+    background-color: var(--primary);
+    color: var(--secondary);
+    transform: scale(1.1);
+}
+
+.slide-indicators {
+    position: absolute;
+    bottom: 10%;
+    left: 10%;
+    display: flex;
+    gap: 15px;
+}
+
+.indicator {
+    width: 50px;
+    height: 3px;
+    background-color: rgb(10, 173, 188);
+    transition: all 0.3s;
+}
+
+.indicator.active {
+    width: 80px;
+    background-color: var(--accent);
+}
+
+.features {
+    padding: 50px 5%;
+    background-color: var(--primary);
+    color: var(--secondary);
+
+}
+
+.feature-grid {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    margin-top: 40px;
+}
+
+.feature-card{
+    text-align: center;
+    padding: 4rem;
+    border: 1px solid rgb(86, 53, 53);
+    transition: all 0.5s ease;
+}
+
+.feature-card:hover{
+    border-color: var(--accent);
+    transform: translateY(-10px);
+    background-color: rgba(210, 210, 210, 0.152);
+}
+
+.features h2{
+    text-align: center;
+    font-family: var(--font-name);
+    font-size: 40px;
+    font-weight: bold;
+}
+
+
+.feature-card h3{
+    font-family: var(--font-name);
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.feature-card p{
+    color: rgb(121, 176, 134);
+    line-height: 1.5;
+}
+
+
+.slide a{
+    height: 20px;
+    width: 50px;
+    border: 1px solid black;
+    background-color: black;
+    color: cadetblue;
+}
